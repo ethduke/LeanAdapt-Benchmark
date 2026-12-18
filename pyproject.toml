@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77", "wheel", "packaging>=24.2"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "leanadapt"
+version = "1.0.0"
+description = "Matched Lean proof generation and evaluation on DECEMBER 500"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.10"
+
+[project.optional-dependencies]
+stats = ["numpy==1.26.4"]
+daytona = ["daytona==0.242.0"]
+
+[project.scripts]
+leanadapt = "leanadapt.cli:main"
+
+[tool.setuptools]
+packages = ["leanadapt", "leanadapt.assets"]
+package-dir = {"" = "src"}
+
+[tool.setuptools.package-data]
+leanadapt = ["assets/*"]

@@ -1,0 +1,11 @@
+# LeanAdapt version history
+
+## 1.0.0
+
+* The DECEMBER distribution contains 9,460 development goals across 19 subjects. It retains the two prompt shards, per-goal credits, notices, overlap flags and ordered selections from the second data candidate. Version labels, citation files, documentation, integrity checks and the ZIP digest changed.
+* LeanAdapt ships the origin-v1 grader, a standalone runner, five-model request templates and outcome-based reproduction for the 500-goal benchmark. The Lean grader, worker, routes, observations and estimates match the third software candidate. The CLI now expects the exact DECEMBER 1.0.0 archive.
+* The dashboard separates raw counts, weighted rates and paired changes. It supports within-stratum and family-cluster intervals. The earlier 50-theorem pilot remains a separate comparison.
+
+## Compatibility
+
+Development snapshots used different membership rules, verifier versions or prompt pools. The 10,000-goal development archive includes reserved and withheld material. Its 8,696 screened rows differ from the 8,510 screened rows in the distribution. Always identify the dataset version, split, model route and grader hash. Use the matching CLI and ZIP together. The earlier naming and obfuscation experiments are separate studies.

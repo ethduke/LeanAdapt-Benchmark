@@ -1,0 +1,6 @@
+model,provider,responses,reused,transport_retries,overload_rejections,input_tokens,output_tokens,all_saved_usd,new_saved_usd,per_million_output,accepted,length,format,compile_parse,policy,other
+GPT-OSS 120B,nebius,2500,100,0,0,5696750,25974641,16.2987611,15.7044045,14.784,384,992,0,868,256,0
+GLM 5.3 Flash,nebius,2500,100,0,23,5534366,28627308,15.1438089,14.5260094,6.637,190,1641,140,504,25,0
+Inkling 2 Mini,chutes/fp4,2500,100,112,0,6449517,36050178,3.630078,3.487013,3.689,133,2018,0,341,8,0
+Nemotron 3 Nano 30B,nebius,2500,0,0,0,6212282,27472523,6.9661424,6.9661424,4.15,114,1441,6,884,55,0
+DeepSeek V4.1 Flash 1214,sail-research/fp4,2500,100,0,0,6129765,24582880,3.8431747,3.6908487,32.909,809,926,0,658,107,0
