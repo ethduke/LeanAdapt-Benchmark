@@ -1,8 +1,10 @@
 # LeanAdapt 1.0.0 · DECEMBER 500
 
+[DECEMBER dataset](https://huggingface.co/datasets/ethduke/DECEMBER) · [Leaderboard and proof inspector](https://huggingface.co/spaces/ethduke/LeanAdapt-Benchmark) · [Release downloads](https://github.com/ethduke/LeanAdapt-Benchmark/releases)
+
 Can a model still prove the same theorem after its usual helper is forbidden? This kit reproduces the five-model analysis and grades new submissions under the same origin-v1 policy. The [release notes](RELEASE_NOTES.md) summarize the results and limitations. See [CITATION.cff](CITATION.cff) for software citation metadata.
 
-**Two inputs** are required. Extract `LeanAdapt-1.0.0.zip` and keep the original `DECEMBER-1.0.0.zip` alongside the extracted directory. The runner verifies the exact data archive digest. The data archive remains separate with its own source-specific license terms. Use a clean Python 3.12 environment outside the development repository.
+From [the v1.0.0 release assets](https://github.com/ethduke/LeanAdapt-Benchmark/releases), download both ZIP files and `SHA256SUMS`. The automatically generated GitHub source archives omit the bundled wheel and dataset. Extract `LeanAdapt-1.0.0.zip` and keep the original `DECEMBER-1.0.0.zip` alongside the extracted directory. The runner verifies the exact data archive digest. The data archive remains separate with its own source-specific license terms. Use a clean Python 3.12 environment outside the development repository.
 
 Expected SHA-256 for `DECEMBER-1.0.0.zip`
 
