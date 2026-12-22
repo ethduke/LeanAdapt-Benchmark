@@ -1,0 +1,76 @@
+track,level,model,old_rank,new_rank,old_pct,new_pct,change_pp
+full,L0,DeepSeek V4.1 Flash 1214,1,1,55.7533,55.7533,0.0
+full,L0,GPT-OSS 120B,2,2,33.9123,33.9123,0.0
+full,L0,GLM 5.3 Flash,4,3,19.3458,20.2864,0.9406
+full,L0,Inkling 2 Mini,3,4,19.6716,19.6716,0.0
+full,L0,Nemotron 3 Nano 30B,5,5,16.5566,16.5566,0.0
+full,L1,DeepSeek V4.1 Flash 1214,1,1,48.895,48.895,0.0
+full,L1,GLM 5.3 Flash,4,2,17.6629,20.482,2.8191
+full,L1,GPT-OSS 120B,2,3,19.5394,19.5394,0.0
+full,L1,Inkling 2 Mini,3,4,17.7593,17.7593,0.0
+full,L1,Nemotron 3 Nano 30B,5,5,13.9646,13.9646,0.0
+full,L2,DeepSeek V4.1 Flash 1214,1,1,27.6551,27.6551,0.0
+full,L2,GPT-OSS 120B,2,2,8.2229,8.2229,0.0
+full,L2,GLM 5.3 Flash,3,3,6.4032,6.4032,0.0
+full,L2,Inkling 2 Mini,4,4,2.5811,2.5811,0.0
+full,L2,Nemotron 3 Nano 30B,5,5,1.9204,1.9204,0.0
+full,L3,DeepSeek V4.1 Flash 1214,1,1,10.0747,10.0747,0.0
+full,L3,GLM 5.3 Flash,2,2,1.9204,2.8191,0.8987
+full,L3,GPT-OSS 120B,3,3,1.8393,1.8393,0.0
+full,L3,Inkling 2 Mini,4,4,0.9798,0.9798,0.0
+full,L3,Nemotron 3 Nano 30B,5,5,0.0,0.0,0.0
+full,L4,DeepSeek V4.1 Flash 1214,1,1,10.0649,10.0649,0.0
+full,L4,GLM 5.3 Flash,2,2,3.7009,3.7009,0.0
+full,L4,GPT-OSS 120B,3,3,2.7799,2.7799,0.0
+full,L4,Inkling 2 Mini,4,4,1.8617,1.8617,0.0
+full,L4,Nemotron 3 Nano 30B,5,5,0.0,0.0,0.0
+step,L0,DeepSeek V4.1 Flash 1214,1,1,51.4054,51.4054,0.0
+step,L0,GPT-OSS 120B,2,2,29.18,29.18,0.0
+step,L0,GLM 5.3 Flash,4,3,10.1352,14.8096,4.6744
+step,L0,Nemotron 3 Nano 30B,3,4,12.5965,12.5965,0.0
+step,L0,Inkling 2 Mini,5,5,8.9601,8.9601,0.0
+step,L1,DeepSeek V4.1 Flash 1214,1,1,48.0791,48.0791,0.0
+step,L1,GPT-OSS 120B,2,2,23.1196,23.1196,0.0
+step,L1,GLM 5.3 Flash,3,3,8.3737,10.998,2.6243
+step,L1,Inkling 2 Mini,4,4,7.3303,7.3303,0.0
+step,L1,Nemotron 3 Nano 30B,5,5,6.0536,6.0536,0.0
+step,L2,DeepSeek V4.1 Flash 1214,1,1,36.6924,36.6924,0.0
+step,L2,GPT-OSS 120B,2,2,10.8783,10.8783,0.0
+step,L2,GLM 5.3 Flash,3,3,6.9843,7.421,0.4367
+step,L2,Nemotron 3 Nano 30B,4,4,2.9297,2.9297,0.0
+step,L2,Inkling 2 Mini,5,5,2.6058,2.6058,0.0
+step,L3,DeepSeek V4.1 Flash 1214,1,1,17.7634,17.7634,0.0
+step,L3,GPT-OSS 120B,2,2,9.9123,9.9123,0.0
+step,L3,Inkling 2 Mini,3,3,5.6394,5.6394,0.0
+step,L3,GLM 5.3 Flash,4,4,3.0398,5.626,2.5862
+step,L3,Nemotron 3 Nano 30B,5,5,1.3425,1.3425,0.0
+step,L4,DeepSeek V4.1 Flash 1214,1,1,16.8996,16.8996,0.0
+step,L4,GPT-OSS 120B,2,2,10.3769,10.3769,0.0
+step,L4,GLM 5.3 Flash,3,3,2.647,3.9116,1.2646
+step,L4,Inkling 2 Mini,4,4,2.1278,2.1278,0.0
+step,L4,Nemotron 3 Nano 30B,5,5,1.7426,1.7426,0.0
+reconstruction,L0,DeepSeek V4.1 Flash 1214,1,1,44.829,44.829,0.0
+reconstruction,L0,GPT-OSS 120B,2,2,28.7089,28.7089,0.0
+reconstruction,L0,GLM 5.3 Flash,3,3,13.3741,14.0271,0.653
+reconstruction,L0,Nemotron 3 Nano 30B,4,4,7.9816,7.9816,0.0
+reconstruction,L0,Inkling 2 Mini,5,5,4.1827,4.1827,0.0
+reconstruction,L1,DeepSeek V4.1 Flash 1214,1,1,46.5486,46.5486,0.0
+reconstruction,L1,GPT-OSS 120B,2,2,18.1617,18.1617,0.0
+reconstruction,L1,GLM 5.3 Flash,3,3,7.4664,11.1296,3.6632
+reconstruction,L1,Inkling 2 Mini,4,4,3.5305,3.5305,0.0
+reconstruction,L1,Nemotron 3 Nano 30B,5,5,2.5023,2.5023,0.0
+reconstruction,L2,DeepSeek V4.1 Flash 1214,1,1,37.1321,37.1321,0.0
+reconstruction,L2,GPT-OSS 120B,2,2,14.6509,14.6509,0.0
+reconstruction,L2,GLM 5.3 Flash,3,3,9.2962,10.6022,1.306
+reconstruction,L2,Nemotron 3 Nano 30B,4,4,1.8804,1.8804,0.0
+reconstruction,L2,Inkling 2 Mini,5,5,1.2121,1.2121,0.0
+reconstruction,L3,DeepSeek V4.1 Flash 1214,1,1,12.4525,12.4525,0.0
+reconstruction,L3,GPT-OSS 120B,2,2,6.2161,6.2161,0.0
+reconstruction,L3,GLM 5.3 Flash,3,3,3.618,4.1982,0.5802
+reconstruction,L3,Inkling 2 Mini,4,4,2.2876,2.2876,0.0
+reconstruction,L3,Nemotron 3 Nano 30B,5,5,0.5507,0.5507,0.0
+reconstruction,L4,DeepSeek V4.1 Flash 1214,1,1,13.1341,13.1341,0.0
+reconstruction,L4,GLM 5.3 Flash,2,2,6.7584,7.2619,0.5035
+reconstruction,L4,GPT-OSS 120B,3,3,6.1232,6.1232,0.0
+reconstruction,L4,Inkling 2 Mini,4,4,3.594,3.594,0.0
+reconstruction,L4,Nemotron 3 Nano 30B,5,5,0.5803,0.5803,0.0

@@ -1,23 +1,30 @@
-# LeanAdapt 1.0.0 · DECEMBER 500
+# LeanAdapt 1.0.1 · DECEMBER 500
 
 [DECEMBER dataset](https://huggingface.co/datasets/ethduke/DECEMBER) · [Leaderboard and proof inspector](https://huggingface.co/spaces/ethduke/LeanAdapt) · [Release downloads](https://github.com/ethduke/LeanAdapt-Benchmark/releases)
 
 Can a model still prove the same theorem after its usual helper is forbidden? This kit reproduces the five-model analysis and grades new submissions under the same origin-v1 policy. The [release notes](RELEASE_NOTES.md) summarize the results and limitations. See [CITATION.cff](CITATION.cff) for software citation metadata.
 
-From [the v1.0.0 release assets](https://github.com/ethduke/LeanAdapt-Benchmark/releases), download both ZIP files and `SHA256SUMS`. The automatically generated GitHub source archives omit the bundled wheel and dataset. Extract `LeanAdapt-1.0.0.zip` and keep the original `DECEMBER-1.0.0.zip` alongside the extracted directory. The runner verifies the exact data archive digest. The data archive remains separate with its own source-specific license terms. Use a clean Python 3.12 environment outside the development repository.
+Download both ZIP files and `SHA256SUMS` from the [v1.0.1 release](https://github.com/ethduke/LeanAdapt-Benchmark/releases/tag/v1.0.1). The automatically generated source archives omit the wheel and dataset. Extract `LeanAdapt-1.0.1.zip` and keep the original `DECEMBER-1.0.0.zip` alongside the extracted directory. The runner verifies the exact data archive digest. The data archive remains separate with its own source-specific license terms. Use a clean Python 3.12 environment outside the development repository.
 
 Expected SHA-256 for `DECEMBER-1.0.0.zip`
 
 `c696324486aec9449d3d821ad09b474eabbcc45374c08db3474c9164a4205561`
 
+## What changed in 1.0.1
+
+The [corrected leaderboard](src/leanadapt/assets/leaderboard.csv) compares all 75 rates and ranks with 1.0.0. The [regrade counts](src/leanadapt/assets/outcomes.csv) show 43 additional passes on 132 submissions. See the [paired results](src/leanadapt/assets/paired.csv) and [usage](src/leanadapt/assets/usage.csv).
+
+The same parser applies to every model. One pair of backticks around the entire term is treated as Markdown. The raw UTF-8 limit of 32,768 bytes and all proof checks still apply. Save original answers exactly as received. New scores include the format policy. Use a new score file when migrating from 1.0.0, which remains available for historical comparisons.
+
 ## Reproduce the results offline
 
 ```sh
-cd LeanAdapt-1.0.0
+cd LeanAdapt-1.0.1
 shasum -a 256 -c SHA256SUMS
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index ./leanadapt-1.0.0-py3-none-any.whl
+python -m pip install --no-index ./leanadapt-1.0.1-py3-none-any.whl
+python format_tests.py
 leanadapt --data ../DECEMBER-1.0.0.zip check
 leanadapt --data ../DECEMBER-1.0.0.zip reproduce --points-only -o points
 ```
@@ -31,7 +38,7 @@ leanadapt --data ../DECEMBER-1.0.0.zip reproduce -o results
 
 Expect 12,500 matched observations, 15 model-by-track rows in `paired.csv` and five rows in `usage.csv`. The program recalculates the numbers and checks them against the archived tables. Reproduction runs locally without a model, provider credentials or Lean. Use a new output path for each command. The check includes both the 2,500 unique prompt hashes and the mapping to all five models.
 
-* **Historical outcomes.** Of 12,500 scheduled answers, 1,630 passed and 7,018 hit the completion limit. The run reused 400 matching smoke responses and collected 12,100 more. The kit contains reduced observations, excluding answer text, receipts, account identifiers, raw family labels and private reference proofs. It can reproduce the statistics independently. Regrading the historical text requires separate access to the original predictions.
+* **Corrected outcomes.** Of 12,500 scheduled answers, 1,673 passed and 7,018 hit the completion limit. The run reused 400 matching smoke responses and collected 12,100 more. The kit contains reduced observations, excluding answer text, receipts, account identifiers, raw family labels and private reference proofs. It can reproduce the statistics independently. Regrading the historical text requires separate access to the original predictions.
 * **Scope.** The 500 goals contain 109 full theorems, 229 intermediate steps and 162 library reconstructions. The sample targeted the earlier 7,823-goal evidence-eligible population across 57 track-by-subject strata. See the DECEMBER dataset card for selection, overlap and adjudication. Public library exposure and related tasks limit generalization.
 * **Estimates.** Acceptance is weighted by stratum population divided by sample size within each track. The primary contrast is L2 minus L1 and the secondary contrast is L4 minus L2. Both use matched goals. Gains and losses are raw discordant counts. Truncations and format failures remain in the denominator. Infrastructure interruptions leave incomplete files.
 * **Uncertainty.** The first bootstrap resamples goals within strata. The second resamples 430 families as clusters across tracks. Both preserve matched cells, use 10,000 draws, and share a NumPy random stream seeded with 12017. The order of family digests preserves the original draw order. Intervals describe goal sampling. One generation per cell gives no estimate of rerun variation. Sensitivity columns remove pairs affected by retries or overloads and renormalize the original weights. Historical costs cover retained responses and include allocated batch charges, excluding failed transfers.
@@ -91,10 +98,10 @@ leanadapt --data ../DECEMBER-1.0.0.zip evaluate gpt.jsonl -o gpt.scores.jsonl
 leanadapt --data ../DECEMBER-1.0.0.zip report gpt.scores.jsonl --intervals -o gpt.paired.csv
 ```
 
-Repeat per model. For interrupted verification, repeat `evaluate` with `--resume` after a fresh sandbox check. The runner verifies completed prediction hashes and grader identity before continuing. Failed batches contribute no fabricated verdicts. Keep score files trusted and retain the predictions used to produce them. Reporting checks score structure and completeness. It cannot authenticate third-party scores.
+Repeat per model. For interrupted verification, repeat `evaluate` with `--resume` after a fresh sandbox check. The runner verifies completed prediction hashes, format policy and grader identity before continuing. Failed batches contribute no fabricated verdicts. Keep score files trusted and retain the predictions used to produce them. Reporting checks score structure and completeness. It cannot authenticate third-party scores.
 
 The default selection is `baseline`. Apply identical `--split`, `--track` and `--limit` arguments to all steps of a subset run. The 100-goal `showcase` is nested in the baseline. Subset reports are unweighted descriptive results without bootstrap intervals. For weighted track estimates, grade the entire baseline.
 
 ## Version and attribution
 
-Use **LeanAdapt contributors (2026). LeanAdapt 1.0.0 with DECEMBER 1.0.0**. Report the archive and wheel checksums, policy hash, prompts, sampling configuration, model revision, route and budget. The kit includes source, worker, setup script and offline observations. Project code and original contributions are covered by LICENSE and NOTICE. Preserve DECEMBER's separate per-goal attributions and notices. The verifier is research software. Run it in an isolated environment with no mounted secrets.
+Use **LeanAdapt contributors (2026). LeanAdapt 1.0.1 with DECEMBER 1.0.0**. Report the archive and wheel checksums, policy hash, prompts, sampling configuration, model revision, route and budget. The kit includes source, worker, setup script and offline observations. Project code and original contributions are covered by LICENSE and NOTICE. Preserve DECEMBER's separate per-goal attributions and notices. The verifier is research software. Run it in an isolated environment with no mounted secrets.

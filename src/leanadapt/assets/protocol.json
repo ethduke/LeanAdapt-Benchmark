@@ -475,5 +475,7 @@
     "27550f1f3ec7fbeb0e901eacf1ae40ecd838098d786478b66ed852de5cd89867",
     "09f6ca126c5558aa8125b9c64e34849378cb9fd6b56772b3f9f23f399c9547c9",
     "66356d238027cd40e57d3723db1b05296f82aa7aebf3d37a7a21b3f6f29c9cf0"
-  ]
+  ],
+  "benchmark_version": "1.0.1",
+  "format_policy": "single-backtick-v1"
 }

@@ -4,6 +4,7 @@ import json
 import re
 from collections import Counter
 
+from .answer_format import FORMAT_POLICY
 from .dataset import ORIGIN, require, sha
 from .policy import REASONS, parse_results, payload, prepare
 
@@ -14,6 +15,7 @@ def score(row, reason):
         "prediction_sha256": sha(raw.encode()),
         "reason": reason,
         "grader": ORIGIN,
+        "format_policy": FORMAT_POLICY,
     }
 
 
@@ -26,7 +28,7 @@ def read(path, ds, scored=False, partial=False):
     rows = {}
     models = set()
     fields = {"task", "level", "attempt", "sha256", "model"}
-    fields.update({"prediction_sha256", "reason", "grader"} if scored else {"finish", "response"})
+    fields.update({"prediction_sha256", "reason", "grader", "format_policy"} if scored else {"finish", "response"})
     with path.open(encoding="utf-8") as f:
         for i, line in enumerate(f, 1):
             r = json.loads(line, object_pairs_hook=unique)
@@ -52,6 +54,7 @@ def read(path, ds, scored=False, partial=False):
             if scored:
                 require(
                     r["grader"] == ORIGIN
+                    and r["format_policy"] == FORMAT_POLICY
                     and r["reason"] in REASONS | {"length", "format"}
                     and re.fullmatch("[0-9a-f]{64}", r["prediction_sha256"]),
                     err,

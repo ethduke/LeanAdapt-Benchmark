@@ -1,1 +1,1 @@
-include CITATION.cff CHANGELOG.md RELEASE_NOTES.md pilot/eval/DAYTONA.md
+include format_tests.py CITATION.cff CHANGELOG.md RELEASE_NOTES.md pilot/eval/DAYTONA.md

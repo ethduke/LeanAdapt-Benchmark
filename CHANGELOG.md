@@ -1,5 +1,11 @@
 # LeanAdapt version history
 
+## 1.0.1
+
+* Recognize a single complete inline code wrapper for every model. Preserve the raw prediction hash and bind score files to the format policy.
+* Apply previously verified replay results to 132 affected answers. Update the observations, acceptance counts, usage, intervals, leaderboard and explorer. See the [release notes](RELEASE_NOTES.md).
+* Keep the original DECEMBER 1.0.0 archive, Lean grader, prompts and sampling protocol.
+
 ## 1.0.0
 
 * The DECEMBER distribution contains 9,460 development goals across 19 subjects. It retains the two prompt shards, per-goal credits, notices, overlap flags and ordered selections from the second data candidate. Version labels, citation files, documentation, integrity checks and the ZIP digest changed.

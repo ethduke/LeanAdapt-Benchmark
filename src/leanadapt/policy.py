@@ -1,5 +1,7 @@
 import re
 
+from .answer_format import unwrap
+
 REASONS = {"accepted","blocked","allowlist","axiom","compile","parse","tactic","kernel","changed"}
 BAD = re.compile(r'["#`«»\x00-\x08]|\b(sorry\w*|admit|axiom|unsafe|native_decide|run_\w+|by_elab|elab|macro|syntax|set_option|theorem|lemma|def|import|namespace|attribute|command_elab|implemented_by)\b')
 
@@ -8,7 +10,7 @@ def prepare(body, finish):
         return "length", ""
     if finish != "stop" or not isinstance(body,str) or len(body.encode())>32768:
         return "format",""
-    body = body.strip()
+    body = unwrap(body, finish).strip()
     fence = re.fullmatch(r"```(?:lean4?)?\s*\n(.*?)\n```",body,re.S)
     if fence:
         body = fence[1].strip()

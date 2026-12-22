@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite LeanAdapt and the DECEMBER dataset when reporting results."
 type: software
 title: LeanAdapt
-version: "1.0.0"
+version: "1.0.1"
 authors:
   - name: LeanAdapt contributors
 license: Apache-2.0
