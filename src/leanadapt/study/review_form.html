@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>LeanAdapt · Independent review</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f7;color:#162d40;font:15px/1.5 system-ui,sans-serif}
+main{max-width:1500px;margin:auto;padding:22px 3vw}
+header,nav,.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,nav{justify-content:space-between;margin-bottom:16px}
+h1{font-size:24px;margin:0} h2{font-size:19px;margin:0 0 10px}
+small,summary,#progress{font-weight:600;color:#126b62}
+nav{background:#e2ebef;padding:12px;border-radius:10px}
+button,input,textarea,select,.file{font:inherit;max-width:100%;border-radius:6px;border:1px solid #b5c6d2;background:white;color:inherit;padding:8px 12px}
+button,.file,summary,select{cursor:pointer}
+button:hover,.file:hover{border-color:#126b62}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:#086960;color:white;border-color:#086960}
+input[type=text]{width:145px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(315px,32%);gap:16px}
+article,aside,details{min-width:0;background:white;border:1px solid #d6e1e7;border-radius:10px;padding:18px}
+aside{align-self:start} details{margin-bottom:14px}
+pre,.note{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+pre{font:14px/1.55 ui-monospace,monospace;margin:10px 0 0}
+#prompt{max-height:61vh;overflow:auto}
+label{display:block;font-weight:550}
+aside select,textarea{display:block;width:100%;margin:6px 0 15px;font-weight:400}
+textarea{resize:vertical}
+#notice{color:#885300;font-size:14px}
+progress{width:150px;accent-color:#08776d}
+#context:not(:empty){border-bottom:1px solid #d6e1e7;margin-bottom:18px;padding-bottom:12px}
+#context pre{background:#eef4f5;padding:10px;max-height:320px;overflow:auto}
+#jump{min-width:0}
+@media(max-width:840px){.grid{grid-template-columns:minmax(0,1fr)}main{padding:14px}#prompt{max-height:48vh}h1{font-size:21px}}
+</style>
+<main>
+<header>
+<div><small>LEANADAPT &nbsp; / &nbsp; 1.1.0 RC1</small><h1 id="title"></h1></div>
+<div class="row"><label>Reviewer ID <input id="who" type="text" placeholder="Pseudonym" maxlength="40" autocomplete="off"></label>
+<button id="save">Save draft</button><label class="file">Resume<input hidden type="file" id="resume" accept=".json"></label></div>
+</header>
+<details open><summary>Review instructions</summary>
+<p id="guide"></p>
+<p>Choose <b>Clear</b> when the rules are sufficient and you find no defect. Use <b>Impossible</b> for a missing requirement or a problem that cannot be solved as stated. A <b>False positive</b> accepts an invalid answer. A <b>False negative</b> rejects a valid one. Use <b>Construct mismatch</b> when a shortcut defeats the stated skill. Choose <b>Unresolved</b> when evidence is insufficient. Failure to find a proof alone is inconclusive.</p>
+Keep your work private. Save a draft before closing. Nothing is uploaded or saved automatically.
+</details>
+<nav><div class="row"><button id="back">←</button><select id="jump" aria-label="Go to prompt"></select><button id="next">→</button><button id="open">Next unfinished</button></div>
+<div class="row"><progress id="bar"></progress><span id="progress"></span></div></nav>
+<div class="grid">
+<article><h2 id="heading"></h2><div id="context"></div><small>Candidate prompt</small><pre id="prompt"></pre></article>
+<aside><h2>Independent finding</h2>
+<label>Primary finding<select id="finding"><option value="">Choose a finding…</option></select></label>
+<label>Evidence and rationale<textarea rows="7" id="evidence" placeholder="Cite the rule, statement or example. Explain your decision and note any additional issues."></textarea></label>
+<label><input type="checkbox" id="systemic"> May affect other tasks</label>
+<p id="notice" role="status"></p>
+<button id="finish" class="primary">Export completed review</button>
+</aside></div>
+</main>
+<script id="data" type="application/json">__PACKET__</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const data = JSON.parse($('data').textContent);
+const {seat,wave,phase,items,labels,packet} = data;
+const phaseName = {blind:'Prompt review', inspect:'Private scoring review', adjudicate:'Private adjudication'};
+$('title').textContent = phaseName[phase]+' · Wave '+wave+' · '+seat;
+$('guide').textContent = {
+  blind:'Read each exact prompt independently. Check the assumptions, context, tactic restrictions and available proof routes. Avoid looking up scores, submitted proofs or other reviews.',
+  inspect:'Revisit your initial decision using the archived examples and pinned scoring rules. These replies were generated under older instructions. Check the stated reason against the parser and grader. Distinguish candidate prompt issues from historical scoring issues. Record a fresh decision.',
+  adjudicate:'Resolve the flagged rows using both opinions and the underlying evidence. Explain your decision. Leave the row unresolved if the evidence is insufficient.'
+}[phase];
+$('who').value = data.reviewer;
+$('who').readOnly = !!data.reviewer;
+labels.forEach((value,i)=>$('finding').add(new Option(['Clear','Impossible','False positive','False negative','Construct mismatch','Unresolved'][i],value)));
+let i=0, dirty=false;
+let rows=items.map(item=>({sha256:item.sha256,finding:'',evidence:'',systemic:false}));
+const complete=r=>labels.includes(r.finding) && r.evidence.trim().length>0;
+const validId=s=>/^[a-zA-Z0-9_-]{2,40}$/.test(s);
+items.forEach((item,j)=>$('jump').add(new Option((j+1)+' · '+item.task+' · '+item.level,j)));
+function update(){
+  const n=rows.filter(complete).length;
+  $('bar').max=rows.length; $('bar').value=n;
+  $('progress').textContent=n+' / '+rows.length+' complete';
+  $('finish').disabled=n!==rows.length || !validId($('who').value);
+  $('open').disabled=n===rows.length;
+  $('notice').textContent=!validId($('who').value)?'Enter a 2–40 character ID using letters, digits, underscores or hyphens.':
+      rows[i].systemic?'Notify the coordinator of possible widespread issues.':dirty?'Unsaved changes. Save a draft to resume later.':'';
+}
+function note(text,tag='p'){
+  const el=document.createElement(tag); el.className='note'; el.textContent=text; $('context').append(el);
+}
+function display(j){
+  i=j; const item=items[i], r=rows[i];
+  $('jump').value=String(i); $('back').disabled=i===0; $('next').disabled=i===rows.length-1;
+  $('heading').textContent=item.task+' · '+item.track+' · '+item.level;
+  $('prompt').textContent=item.prompt; $('prompt').scrollTop=0;
+  $('context').replaceChildren();
+  (item.blind_opinions||[]).forEach((row,k)=>note('Blind opinion '+(k+1)+' · '+row.finding+(row.systemic?' · systemic concern':'')+'\n'+row.evidence));
+  const opinions=item.previous?[item.previous]:item.opinions||[];
+  opinions.forEach((row,k)=>note((item.previous?'Initial finding':'Opinion '+(k+1))+' · '+row.finding+(row.systemic?' · systemic concern':'')+'\n'+row.evidence));
+  if(item.cases){
+    if(!item.cases.length) note('Only length stops were recorded here. No completed example is available.');
+    item.cases.forEach((c,k)=>{
+      note('Example '+(k+1)+' · historical verdict · '+c.verdict,'strong');
+      note(c.response,'pre');
+      if(c.term && c.term!==c.response){note('Term sent to Lean','small');note(c.term,'pre');}
+    });
+  }
+  $('finding').value=r.finding; $('evidence').value=r.evidence; $('systemic').checked=r.systemic; update();
+}
+for(const id of ['finding','evidence','systemic','who']){
+  $(id).oninput=()=>{
+    Object.assign(rows[i],{finding:$('finding').value,evidence:$('evidence').value,systemic:$('systemic').checked});
+    dirty=true; update();
+  };
+}
+$('jump').onchange=()=>display(Number($('jump').value));
+$('back').onclick=()=>display(i-1);
+$('next').onclick=()=>display(i+1);
+$('open').onclick=()=>{
+  for(let n=1;n<=rows.length;n++){const j=(i+n)%rows.length;if(!complete(rows[j])){display(j);break;}}
+};
+function download(final){
+  const reviewer=$('who').value;
+  if(final && (!validId(reviewer)||!rows.every(complete)))return;
+  const blob=new Blob([JSON.stringify({packet,reviewer,rows,final})],{type:'application/json'});
+  const link=document.createElement('a'); link.href=URL.createObjectURL(blob);
+  link.download='wave-'+wave+'-'+phase+'-'+seat+(final?'':'-draft')+'.json';
+  link.click(); setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+  dirty=false; update(); $('notice').textContent='Check your Downloads folder for '+link.download;
+}
+$('save').onclick=()=>download(false); $('finish').onclick=()=>download(true);
+$('resume').onchange=async e=>{
+  try{
+    const d=JSON.parse(await e.target.files[0].text());
+    if(d.packet!==packet || typeof d.reviewer!=='string' || (data.reviewer && d.reviewer!==data.reviewer)
+      || d.rows.length!==items.length || !d.rows.every((r,k)=>r.sha256===items[k].sha256 &&
+         (labels.includes(r.finding)||r.finding==='') && typeof r.evidence==='string' && typeof r.systemic==='boolean'))throw Error();
+    if(dirty&&!confirm('Replace unsaved work with this file?'))return;
+    rows=d.rows; $('who').value=d.reviewer; dirty=false;
+    display(Math.max(0,rows.findIndex(r=>!complete(r))));
+  }catch{ $('notice').textContent='Cannot resume. Choose a valid file for this reviewer and wave.'; }
+  finally{ e.target.value=''; }
+};
+window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true;}});
+display(0);
+</script></html>

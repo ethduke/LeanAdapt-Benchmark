@@ -1,5 +1,11 @@
 # LeanAdapt version history
 
+## 1.1.0
+
+* Add offline reviewer and study commands, clearer proof instructions, scoring controls and recorded replay checks.
+* Publish paired uncertainty, similar-goal sensitivity analysis, proof efficiency, version history and validation reports.
+* Preserve the original dataset and corrected 1.0.1 scores. See [release notes](RELEASE_NOTES.md).
+
 ## 1.0.1
 
 * Recognize a single complete inline code wrapper for every model. Preserve the raw prediction hash and bind score files to the format policy.

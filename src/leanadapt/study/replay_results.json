@@ -1,0 +1,121 @@
+{
+  "comparison": {
+    "archive": "1.0.1",
+    "dataset": "c696324486aec9449d3d821ad09b474eabbcc45374c08db3474c9164a4205561",
+    "grader": "2c38e75ddd473d99ad77eeb2aa56697c1b4d5fc7aa8f4fb4e557d0a21be9528a",
+    "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+    "file_sha256": "500457e0dc6e38f3201daafec4ca16400b20783480d0f82a840d2e3e10361727",
+    "predictions": 12500,
+    "offline": {
+      "length": 7018,
+      "format": 14
+    },
+    "total": {
+      "eligible": 5468,
+      "accepted": 1673,
+      "all_three_match": 5468
+    },
+    "corrected_glm": {
+      "eligible": 132,
+      "accepted": 43,
+      "all_three_match": 132
+    },
+    "corrected_glm_reasons": {
+      "compile": 87,
+      "accepted": 43,
+      "tactic": 1,
+      "blocked": 1
+    },
+    "by_model": {
+      "deep": {
+        "eligible": 1574,
+        "accepted": 809,
+        "all_three_match": 1574
+      },
+      "glm": {
+        "eligible": 851,
+        "accepted": 233,
+        "all_three_match": 851
+      },
+      "gpt": {
+        "eligible": 1508,
+        "accepted": 384,
+        "all_three_match": 1508
+      },
+      "ink": {
+        "eligible": 482,
+        "accepted": 133,
+        "all_three_match": 482
+      },
+      "nano": {
+        "eligible": 1053,
+        "accepted": 114,
+        "all_three_match": 1053
+      }
+    },
+    "archived_reasons": {
+      "accepted": 1673,
+      "compile": 3155,
+      "tactic": 279,
+      "parse": 187,
+      "blocked": 54,
+      "allowlist": 120
+    },
+    "archive_to_a": {
+      "compared": 5468,
+      "reason_changes": 0,
+      "lost_passes": 0,
+      "gained_passes": 0,
+      "transitions": {}
+    },
+    "archive_to_b": {
+      "compared": 5468,
+      "reason_changes": 0,
+      "lost_passes": 0,
+      "gained_passes": 0,
+      "transitions": {}
+    },
+    "a_to_b": {
+      "compared": 5468,
+      "reason_changes": 0,
+      "lost_passes": 0,
+      "gained_passes": 0,
+      "transitions": {}
+    },
+    "leaderboard": {
+      "A": {
+        "scores": 75,
+        "changed_scores": 0,
+        "largest_absolute_change_pp": 0.0,
+        "changed_ranks": 0
+      },
+      "B": {
+        "scores": 75,
+        "changed_scores": 0,
+        "largest_absolute_change_pp": 0.0,
+        "changed_ranks": 0
+      }
+    }
+  },
+  "verification": {
+    "backend": "daytona-free",
+    "lean": "4.33.1",
+    "workers": 2,
+    "worker_seconds_including_cleanup": {
+      "A": [
+        537.6
+      ],
+      "B": [
+        499.0
+      ]
+    },
+    "controls_per_worker": 37,
+    "controls_sha256": "dfdd328b1bf6508b571da2eaa1d4810b1b27fad3207bd7eb9a230becbf7a734c",
+    "batches_per_pass": 46,
+    "identical_compressed_logs": 46,
+    "batch_size": 120,
+    "payloads_sha256": "95470e5208046674d6a161ec0431d5331183962882b1ce2960e5229ab61c27db",
+    "removal_confirmed": true,
+    "new_generations": 0
+  }
+}

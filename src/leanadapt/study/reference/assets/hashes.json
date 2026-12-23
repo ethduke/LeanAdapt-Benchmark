@@ -1,0 +1,11 @@
+{
+  "GradeOrigin.lean": "2c38e75ddd473d99ad77eeb2aa56697c1b4d5fc7aa8f4fb4e557d0a21be9528a",
+  "leaderboard.csv": "d4d264e3fd5cec97bf563d846c490c1597a23bc094512e75f319edd8c1b514ab",
+  "observations.csv.gz": "f267c4912d6159331bb6b61a722644831eea07a7f1578d228effa1719215a653",
+  "outcomes.csv": "ce7823243195e59426c7fe86231dcaa4f2013ed1620a13b6ac06585b46d71055",
+  "paired.csv": "d38f0e76f284ec3a2779227bbcc569a6a93f9bb74eb059be73fd8c8c8c261a5a",
+  "protocol.json": "d240ac5050424dc53d2ff8951a4641634dbecc363baa46b8fe4c8a5dc8851108",
+  "remote.py": "08f9eb68affcd91d579dec7db05218ea679dbf478a98373f34df9be41c0b1757",
+  "setup_daytona.sh": "c53e42746ef2d28c0c531ba83faf8fd54cd08c198ae51fff817bf86678438413",
+  "usage.csv": "763a32e861737c561c6656bdc8368bee41a59b1a6eeabe46f0fabe3280ca097f"
+}

@@ -1,41 +1,31 @@
-# LeanAdapt 1.0.1 · Corrected proof formatting
+# LeanAdapt 1.1.0 · Proof efficiency and benchmark audits
 
-LeanAdapt now accepts a proof enclosed in one pair of backticks for every model. Rechecking the 12,500 saved answers identified 132 newly eligible responses, all from GLM 5.3 Flash. Lean accepted 43. GLM rose from 190 to 233 accepted answers out of 2,500. The other four models kept their scores. The full run now has **1,673 passes and 7,018 length stops**.
+[Interactive Space](https://huggingface.co/spaces/ethduke/LeanAdapt) · [Efficiency](https://ethduke-leanadapt.static.hf.space/#efficiency) · [Benchmark Health](https://ethduke-leanadapt.static.hf.space/#health) · [Version history](https://ethduke-leanadapt.static.hf.space/#history)
 
-## Why this changes scoring
+This software release adds analysis and verification tools. The leaderboard still reports **LeanAdapt 1.0.1** on **DECEMBER 1.0.0**. The same 12,500 recorded answers yielded 1,673 accepted proofs. No new model calls or changes to the dataset were made.
 
-The task asks for a Lean proof body. The old parser accepted a bare proof and a Markdown code block, yet rejected the same term inside a single inline code span. For example, both `by rfl` and `` `by rfl` `` now send the same term to Lean. Whether it passes depends on the target and policy. A formatting preference had been affecting model comparisons.
+## What changed
 
-The parser checks the raw 32,768-byte UTF-8 limit and requires a normal stop. After trimming surrounding whitespace, it recognizes a single pair only if it encloses the whole answer and contains no other backticks. The existing checks still reject empty terms, prohibited text and invalid proof syntax. The parser never searches prose for a solution, chooses between answers, repairs code or retries a model. Existing fenced-block handling is unchanged.
+- Explore accepted proofs per million completion tokens, historical cost per accepted proof and completion lengths. Filter by track and policy, compare two models on shared passes and download CSV results. Costs include unsuccessful attempts. Batch pricing and tokenization differ across models.
+- Compare all 150 pairs of model scores with paired 95% intervals under two resampling methods. These intervals describe goal sampling. Each model produced one answer per prompt.
+- Inspect public-source exposure and a sensitivity analysis for similar goals. Removing the flagged goals preserved the model ordering in all 15 track and policy combinations.
+- Inspect 37 grader controls and two recorded replays of 5,468 Lean-eligible answers. Both agreed with the archived decisions and reproduced all 75 scores. The offline checker verifies recorded evidence without running Lean.
+- Review the evidence behind the Health page, its input validation and score history. The assessment is maintained by LeanAdapt. Epoch has not issued a verdict.
+- Generate revised proof instructions, blinded review forms and a matched 16K versus 32K study plan offline. The plan preserves its original status label `candidate-no-inference` and its original hashes.
 
-The original Lean 4.33.1, Mathlib revision, origin-v1 verifier, prompts, generation settings, weights and denominators are unchanged. All 25 controls matched. Of 132 regraded answers, 87 failed compilation, one used a blocked dependency and one violated the tactic policy. Eight other GLM format failures remain. The change was motivated by an inspection of existing outputs. Treat it as a retrospective scoring correction. No new responses were generated.
+## Open questions
 
-## Leaderboard changes
+The budget experiment and independent human review remain pending. The observed completion curves describe the original 16K run. They cannot predict the result of changing the cap. The original Nemotron route was unavailable in the saved provider snapshot. Recheck availability and costs before a future authorized experiment.
 
-| Track and policy | GLM 1.0.0 | GLM 1.0.1 | Rank among five |
-|---|---:|---:|---:|
-| Full theorems L0 | 19.35% | 20.29% | 4 → 3 |
-| Full theorems L1 | 17.66% | 20.48% | 4 → 2 |
-| Proof steps L0 | 10.14% | 14.81% | 4 → 3 |
+## Reproduce
 
-These are the three rankings that changed. Rates are weighted by subject within each track. DeepSeek still leads all 15 rankings. GLM remains third on each L2 track. Small rank differences may reflect sampling variation.
+Download `LeanAdapt-1.1.0.zip`, `DECEMBER-1.0.0.zip` and `SHA256SUMS` from the [release](https://github.com/ethduke/LeanAdapt-Benchmark/releases/tag/v1.1.0). Extract the software ZIP alongside the unchanged dataset archive. In a clean Python 3.12 environment with NumPy 1.26.4 installed, run the following from the extracted directory.
 
-## Corrected primary results
+```sh
+shasum -a 256 -c SHA256SUMS
+python -m pip install --no-index ./leanadapt-1.1.0-py3-none-any.whl
+leanadapt --data ../DECEMBER-1.0.0.zip check
+leanadapt-review --data ../DECEMBER-1.0.0.zip
+```
 
-Each cell gives L2 acceptance followed by the paired L2 minus L1 change in percentage points. L1 restricts automation. L2 also blocks designated helpers transitively. Each policy received a separate generation.
-
-| Model | Full theorems · 109 | Steps · 229 | Reconstructions · 162 |
-|---|---:|---:|---:|
-| GPT-OSS 120B | 8.2% (-11.3 pp) | 10.9% (-12.2 pp) | 14.7% (-3.5 pp) |
-| GLM 5.3 Flash | 6.4% (-14.1 pp) | 7.4% (-3.6 pp) | 10.6% (-0.5 pp) |
-| Inkling 2 Mini | 2.6% (-15.2 pp) | 2.6% (-4.7 pp) | 1.2% (-2.3 pp) |
-| Nemotron 3 Nano 30B | 1.9% (-12.0 pp) | 2.9% (-3.1 pp) | 1.9% (-0.6 pp) |
-| DeepSeek V4.1 Flash 1214 | 27.7% (-21.2 pp) | 36.7% (-11.4 pp) | 37.1% (-9.4 pp) |
-
-GLM gained 15 passes at L1 and three at L2. On reconstructions, its estimated change moved from +1.83 to −0.53 points. The corrected 95% interval spans −6.16 to +5.16 points, leaving the direction uncertain. Intervals measure goal sampling variability. One generation per cell cannot capture rerun variance. Length stops remain failures under the original 16,384-token budget.
-
-## Reproduction and migration
-
-Use the 1.0.1 wheel with the original `DECEMBER-1.0.0.zip`. Run `leanadapt check` beside the ZIP or install NumPy 1.26.4 and run `leanadapt reproduce -o results` for both 10,000-draw interval methods. The kit includes the updated observations, paired estimates, usage, a before-and-after leaderboard and counts of regraded verdicts. Raw model answers and reference proofs remain excluded.
-
-New score records carry `format_policy=single-backtick-v1` alongside the unchanged Lean grader hash. Use fresh output paths. For previous submissions rerun evaluation on the original unedited predictions. Keep old scores with the 1.0.0 CLI. Do not merge, resume or relabel old score files as 1.0.1. Report both the LeanAdapt and DECEMBER versions.
+The [review guide](https://github.com/ethduke/LeanAdapt-Benchmark/blob/v1.1.0/src/leanadapt/study/REVIEW.md) explains the evidence and its limits. DECEMBER SHA-256 remains `c696324486aec9449d3d821ad09b474eabbcc45374c08db3474c9164a4205561`.

@@ -1,0 +1,71 @@
+{
+  "version": "1.1.0",
+  "caps": [
+    16384,
+    32768
+  ],
+  "settings": {
+    "temperature": 0,
+    "reasoning_effort": "high",
+    "attempts": 1,
+    "tools": false
+  },
+  "dataset": "c696324486aec9449d3d821ad09b474eabbcc45374c08db3474c9164a4205561",
+  "mathlib": "0df444a360eaa60ab8c11dca51a86af692955474",
+  "grader": "2c38e75ddd473d99ad77eeb2aa56697c1b4d5fc7aa8f4fb4e557d0a21be9528a",
+  "format_policy": "single-backtick-v1",
+  "routes": {
+    "as_of_utc": "2026-12-23",
+    "units": "USD per million uncached tokens, standard chat completions",
+    "models": {
+      "gpt": {
+        "id": "openai/gpt-oss-120b",
+        "provider": "nebius",
+        "input": 0.15,
+        "output": 0.6,
+        "source": "https://nebius.com/models/openai/gpt-oss-120b",
+        "status": "listed"
+      },
+      "glm": {
+        "id": "zai-org/GLM-5.3-Flash",
+        "provider": "nebius",
+        "input": 0.15,
+        "output": 0.5,
+        "source": "https://nebius.com/services/token-factory/models/glm-models-inference",
+        "status": "listed"
+      },
+      "ink": {
+        "id": "thinkingmachines/inkling-2-mini",
+        "provider": "chutes/fp4",
+        "input": 0.06,
+        "output": 0.24,
+        "source": "https://openrouter.ai/api/v1/models/thinkingmachines/inkling-2-mini/endpoints",
+        "status": "listed"
+      },
+      "nano": {
+        "id": "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B",
+        "provider": "nebius",
+        "input": 0.06,
+        "output": 0.24,
+        "source": "LeanAdapt 1.0.0 historical Nebius price, absent from current /v1/models",
+        "status": "blocked-unlisted"
+      },
+      "deep": {
+        "id": "deepseek/deepseek-v4.1-flash-1214",
+        "provider": "sail-research/fp4",
+        "input": 0.09,
+        "output": 0.24,
+        "source": "https://openrouter.ai/api/v1/models/deepseek/deepseek-v4.1-flash-1214/endpoints",
+        "status": "listed"
+      }
+    }
+  },
+  "plan": "34eddc6c0200cf2e042e1eea6aeb7c62674383ba3a5bf3932ee649659426a88d",
+  "state": "candidate-no-inference",
+  "goals": 500,
+  "prompts": 2500,
+  "requests": 25000,
+  "reuse": 0,
+  "schedule_sha256": "b1a05ef20ec03bdbe9239d992ef3e01023699e8388570ec555c78e7320e1fd43",
+  "prompts_sha256": "10bcad2e60f0300471de5c6919ef881656de8313d76230acc929c5088c6eaa8e"
+}

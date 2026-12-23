@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "leanadapt"
-version = "1.0.1"
+version = "1.1.0"
 description = "Matched Lean proof generation and evaluation on DECEMBER 500"
 readme = "README.md"
 license = "Apache-2.0"
@@ -17,10 +17,12 @@ daytona = ["daytona==0.242.0"]
 
 [project.scripts]
 leanadapt = "leanadapt.cli:main"
+leanadapt-review = "leanadapt.tools:review"
+leanadapt-study = "leanadapt.tools:study"
 
 [tool.setuptools]
-packages = ["leanadapt", "leanadapt.assets"]
+packages = ["leanadapt", "leanadapt.assets", "leanadapt.study", "leanadapt.study.families", "leanadapt.study.pilot.eval", "leanadapt.study.reference", "leanadapt.study.reference.assets"]
 package-dir = {"" = "src"}
 
 [tool.setuptools.package-data]
-leanadapt = ["assets/*"]
+leanadapt = ["assets/*", "study/*", "study/families/*", "study/pilot/eval/*", "study/reference/*", "study/reference/assets/*"]

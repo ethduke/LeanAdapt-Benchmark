@@ -1,4 +1,4 @@
-"""Run offline against the installed 1.0.1 wheel with Python's unittest."""
+"""Run offline against the installed 1.1.0 wheel with Python's unittest."""
 
 import json
 import tempfile

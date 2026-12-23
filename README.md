@@ -1,16 +1,34 @@
-# LeanAdapt 1.0.1 · DECEMBER 500
+# LeanAdapt 1.1.0 · DECEMBER 500
 
 [DECEMBER dataset](https://huggingface.co/datasets/ethduke/DECEMBER) · [Leaderboard and proof inspector](https://huggingface.co/spaces/ethduke/LeanAdapt) · [Release downloads](https://github.com/ethduke/LeanAdapt-Benchmark/releases)
 
 Can a model still prove the same theorem after its usual helper is forbidden? This kit reproduces the five-model analysis and grades new submissions under the same origin-v1 policy. The [release notes](RELEASE_NOTES.md) summarize the results and limitations. See [CITATION.cff](CITATION.cff) for software citation metadata.
 
-Download both ZIP files and `SHA256SUMS` from the [v1.0.1 release](https://github.com/ethduke/LeanAdapt-Benchmark/releases/tag/v1.0.1). The automatically generated source archives omit the wheel and dataset. Extract `LeanAdapt-1.0.1.zip` and keep the original `DECEMBER-1.0.0.zip` alongside the extracted directory. The runner verifies the exact data archive digest. The data archive remains separate with its own source-specific license terms. Use a clean Python 3.12 environment outside the development repository.
+Download both ZIP files and `SHA256SUMS` from the [v1.1.0 release](https://github.com/ethduke/LeanAdapt-Benchmark/releases/tag/v1.1.0). The automatically generated source archives omit the wheel and dataset. Extract `LeanAdapt-1.1.0.zip` and keep the original `DECEMBER-1.0.0.zip` alongside the extracted directory. The runner verifies the exact data archive digest. The data archive remains separate with its own source-specific license terms. Use a clean Python 3.12 environment outside the development repository.
 
 Expected SHA-256 for `DECEMBER-1.0.0.zip`
 
 `c696324486aec9449d3d821ad09b474eabbcc45374c08db3474c9164a4205561`
 
-## What changed in 1.0.1
+## New in 1.1.0
+
+The software and audit tools are version 1.1.0. **The five-model scores remain the corrected 1.0.1 results.** No new model answers were generated. All versions use DECEMBER 1.0.0.
+
+- [Proof efficiency](https://ethduke-leanadapt.static.hf.space/#efficiency) compares tokens, recorded cost and shared successes. Completion curves describe observed lengths under the 16K cap.
+- [Benchmark Health](https://ethduke-leanadapt.static.hf.space/#health) and [version history](https://ethduke-leanadapt.static.hf.space/#history) show evidence, open questions and the 75 score comparisons. See the [downloadable report](src/leanadapt/study/health-report.json) and [validation snapshot](src/leanadapt/study/validation.html).
+- [Reviewer guide](src/leanadapt/study/REVIEW.md) covers two recorded grading replays, 37 controls, paired model intervals and similar theorem families. [Limitations](src/leanadapt/study/LIMITATIONS.md) describe public exposure and sampling uncertainty.
+- [Study guide](src/leanadapt/study/README.md) explains revised instructions, blind review forms and the 16K versus 32K plan. Human judgments and the budget experiment remain pending. The frozen protocol retains its original `candidate-no-inference` label.
+
+After installing the wheel as shown below, use Python 3.12 and NumPy 1.26.4 to reproduce the evidence and export the proposed study locally.
+
+```sh
+leanadapt-review --data ../DECEMBER-1.0.0.zip
+leanadapt-study --data ../DECEMBER-1.0.0.zip plan -o plan
+```
+
+The classic `leanadapt` CLI below keeps the published 1.0.1 prompts and protocol. Use `leanadapt-study` for the new instructions. Neither command sends model requests.
+
+## Historical scoring correction in 1.0.1
 
 The [corrected leaderboard](src/leanadapt/assets/leaderboard.csv) compares all 75 rates and ranks with 1.0.0. The [regrade counts](src/leanadapt/assets/outcomes.csv) show 43 additional passes on 132 submissions. See the [paired results](src/leanadapt/assets/paired.csv) and [usage](src/leanadapt/assets/usage.csv).
 
@@ -19,11 +37,11 @@ The same parser applies to every model. One pair of backticks around the entire 
 ## Reproduce the results offline
 
 ```sh
-cd LeanAdapt-1.0.1
+cd LeanAdapt-1.1.0
 shasum -a 256 -c SHA256SUMS
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install --no-index ./leanadapt-1.0.1-py3-none-any.whl
+python -m pip install --no-index ./leanadapt-1.1.0-py3-none-any.whl
 python format_tests.py
 leanadapt --data ../DECEMBER-1.0.0.zip check
 leanadapt --data ../DECEMBER-1.0.0.zip reproduce --points-only -o points
@@ -104,4 +122,4 @@ The default selection is `baseline`. Apply identical `--split`, `--track` and `-
 
 ## Version and attribution
 
-Use **LeanAdapt contributors (2026). LeanAdapt 1.0.1 with DECEMBER 1.0.0**. Report the archive and wheel checksums, policy hash, prompts, sampling configuration, model revision, route and budget. The kit includes source, worker, setup script and offline observations. Project code and original contributions are covered by LICENSE and NOTICE. Preserve DECEMBER's separate per-goal attributions and notices. The verifier is research software. Run it in an isolated environment with no mounted secrets.
+Use **LeanAdapt contributors (2026). LeanAdapt 1.1.0 with DECEMBER 1.0.0**. Report the archive and wheel checksums, policy hash, prompts, sampling configuration, model revision, route and budget. The kit includes source, worker, setup script and offline observations. Project code and original contributions are covered by LICENSE and NOTICE. Preserve DECEMBER's separate per-goal attributions and notices. The verifier is research software. Run it in an isolated environment with no mounted secrets.

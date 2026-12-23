@@ -1,0 +1,40 @@
+{
+  "plan": "34eddc6c0200cf2e042e1eea6aeb7c62674383ba3a5bf3932ee649659426a88d",
+  "archive": "1.0.1",
+  "verified_predictions": 12500,
+  "by_model": {
+    "gpt": {
+      "eligible": 1508,
+      "passes": 384,
+      "length": 992
+    },
+    "glm": {
+      "length": 1641,
+      "passes": 233,
+      "eligible": 851,
+      "format": 8
+    },
+    "ink": {
+      "length": 2018,
+      "passes": 133,
+      "eligible": 482
+    },
+    "nano": {
+      "eligible": 1053,
+      "passes": 114,
+      "length": 1441,
+      "format": 6
+    },
+    "deep": {
+      "eligible": 1574,
+      "passes": 809,
+      "length": 926
+    }
+  },
+  "matching_logical_jobs": 2500,
+  "archived_controls": 25,
+  "archived_regrade": 132,
+  "live_replay": false,
+  "human_review": false,
+  "new_generations": 0
+}

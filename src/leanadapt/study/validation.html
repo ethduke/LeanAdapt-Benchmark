@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LeanAdapt · Input validation</title>
+<style>
+*{box-sizing:border-box}
+body{max-width:790px;margin:auto;padding:4vw 16px;background:#f6f8f9;color:#17252c;font:15px/1.55 system-ui,sans-serif}
+header{padding:24px;color:white;background:#113e3c;border-radius:16px}
+header.Stale{background:#83501a}
+header.Failed{background:#912f38}
+h1{margin:.2em 0;font-size:clamp(24px,4vw,32px);letter-spacing:-1px}
+details{margin:9px 0;background:white;border:1px solid #dce4e5;border-radius:10px}
+summary{padding:14px;display:grid;grid-template-columns:1fr auto 80px;gap:6px;align-items:center;cursor:pointer}
+summary b:before{content:"＋";color:#00765e;margin-right:6px}
+details[open] b:before{content:"−"}
+span,p,footer{color:#53636e;}
+strong{text-align:right;color:#00765e}
+[data-status=Failed] strong{color:#912f38}
+[data-status=Stale] strong{color:#83501a}
+details p{margin:0 15px 12px}
+code,footer{overflow-wrap:anywhere}
+footer,span{font-size:13px}
+footer{margin-top:18px}
+@media(max-width:430px){summary{font-size:13px;padding:12px 9px;grid-template-columns:1fr auto 58px}span{font-size:12px}}
+</style>
+<header class="Current">LeanAdapt · Benchmark Health
+<h1>Input validation · Current</h1>
+<div>165 expected files · space</div></header>
+<p>This snapshot compares files with the reviewed version. Expand a group to see which checks depend on it and what to repeat if it changes. Stale or failed inputs block the build.</p>
+<details data-status="Current" >
+<summary><b>Analysis</b><span>52 files</span><strong>Current</strong></summary>
+<p>Linked checks · Dataset integrity, Grading reproducibility, Grader controls, Ranking stability, Statistical uncertainty, Training exposure, Token budget, Independent review</p>
+<p>Reproduce the complete offline review with the updated analysis code.</p></details>
+<details data-status="Current" >
+<summary><b>Budget</b><span>3 files</span><strong>Current</strong></summary>
+<p>Linked checks · Token budget, Independent review</p>
+<p>Review routes and costs, regenerate the plan and check sample bindings. Keep budgets separate.</p></details>
+<details data-status="Current" >
+<summary><b>Controls</b><span>2 files</span><strong>Current</strong></summary>
+<p>Linked checks · Grader controls, Grading reproducibility</p>
+<p>Verify the control suite and its matching replay receipts.</p></details>
+<details data-status="Current" >
+<summary><b>Dataset</b><span>78 files</span><strong>Current</strong></summary>
+<p>Linked checks · Dataset integrity, Grading reproducibility, Grader controls, Ranking stability, Statistical uncertainty, Training exposure, Token budget, Independent review</p>
+<p>Check provenance, splits, duplicates and prompt coverage. Rebuild the sample and reverify changed goals.</p></details>
+<details data-status="Current" >
+<summary><b>Disclosure</b><span>1 file</span><strong>Current</strong></summary>
+<p>Linked checks · Training exposure, Token budget</p>
+<p>Regenerate and review exposure and token counts.</p></details>
+<details data-status="Current" >
+<summary><b>Families</b><span>6 files</span><strong>Current</strong></summary>
+<p>Linked checks · Ranking stability</p>
+<p>Recompute statement similarity and both rank sensitivity checks.</p></details>
+<details data-status="Current" >
+<summary><b>Grader</b><span>5 files</span><strong>Current</strong></summary>
+<p>Linked checks · Grader controls, Grading reproducibility, Ranking stability, Statistical uncertainty, Token budget, Independent review</p>
+<p>Reverify controls and replay affected answers before recomputing scores.</p></details>
+<details data-status="Current" >
+<summary><b>Prompts</b><span>2 files</span><strong>Current</strong></summary>
+<p>Linked checks · Dataset integrity, Token budget, Independent review</p>
+<p>Regenerate prompts, the schedule and blinded samples. Keep changed prompts on a separate version.</p></details>
+<details data-status="Current" >
+<summary><b>Replay</b><span>3 files</span><strong>Current</strong></summary>
+<p>Linked checks · Grading reproducibility</p>
+<p>Reconcile both replay receipts against the archived verdicts.</p></details>
+<details data-status="Current" >
+<summary><b>Results</b><span>8 files</span><strong>Current</strong></summary>
+<p>Linked checks · Grading reproducibility, Ranking stability, Statistical uncertainty, Token budget, Independent review</p>
+<p>Reconcile answer hashes, coverage and verdicts. Recompute scores, intervals and rank sensitivity.</p></details>
+<details data-status="Current" >
+<summary><b>Review</b><span>3 files</span><strong>Current</strong></summary>
+<p>Linked checks · Independent review</p>
+<p>Recheck the blind sample, prompt identities and independent review status.</p></details>
+<details data-status="Current" >
+<summary><b>Statistics</b><span>2 files</span><strong>Current</strong></summary>
+<p>Linked checks · Statistical uncertainty</p>
+<p>Reproduce the paired differences and both interval estimates.</p></details>
+<footer>Baseline SHA-256 · 961ae68e0ed2980f921701b96c7f652d40c862bcbf19cc88c46a038f26796aa3<br>Matching files confirm that the evidence is unchanged. No proofs were graded and no models were called.</footer>
+</html>

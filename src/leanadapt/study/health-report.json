@@ -1,0 +1,1008 @@
+{
+  "assessment": "LeanAdapt maintainer assessment",
+  "rubric": "https://epoch.ai/data/benchmark-reviews-documentation/methodology",
+  "leaderboard": "1.0.1",
+  "dataset": "1.0.0",
+  "dataset_sha256": "c696324486aec9449d3d821ad09b474eabbcc45374c08db3474c9164a4205561",
+  "release": "1.1.0",
+  "plan": "34eddc6c0200cf2e042e1eea6aeb7c62674383ba3a5bf3932ee649659426a88d",
+  "outcomes": {
+    "attempts": 12500,
+    "accepted": 1673,
+    "lean_rejections": 3795,
+    "length": 7018,
+    "format": 14
+  },
+  "checks": [
+    {
+      "name": "Dataset integrity",
+      "status": "Verified",
+      "result": "500 goals · 12,500 records",
+      "explanation": "All five levels of each sampled goal match the published prompt hashes across five models. The archived file matches the DECEMBER release digest. This check covers identity and completeness.",
+      "source": "evidence/audit.json",
+      "label": "Archive audit"
+    },
+    {
+      "name": "Grading reproducibility",
+      "status": "Verified",
+      "result": "5,468 / 5,468 matched",
+      "explanation": "Two independent Lean replays agreed with every archived grade eligible for verification. All 75 scores and ranks held in each replay. A consistent grader can still repeat a mistake.",
+      "source": "evidence/replay_results.json",
+      "label": "Replay results"
+    },
+    {
+      "name": "Grader controls",
+      "status": "Verified",
+      "result": "37 / 37 passed",
+      "explanation": "The released grader matched the expected outcomes on 12 host checks and 25 Lean checks. Synthetic examples test specific rules and cannot estimate the error rate on real answers.",
+      "source": "evidence/control_results.json",
+      "label": "Control results"
+    },
+    {
+      "name": "Ranking stability",
+      "status": "Verified",
+      "result": "0 rank changes",
+      "explanation": "Removing 12 similar goals, then 22 including indirect links, preserved every model rank. Individual scores shifted by up to 1.53 percentage points.",
+      "source": "families/summary.json",
+      "label": "Family audit"
+    },
+    {
+      "name": "Statistical uncertainty",
+      "status": "Documented",
+      "result": "150 paired comparisons",
+      "explanation": "Both 95% intervals included zero for 40 model differences. The intervals cover sampling by subject and theorem family. With one answer per prompt we cannot measure run-to-run variability.",
+      "source": "evidence/pairwise.csv",
+      "label": "Paired intervals (CSV)"
+    },
+    {
+      "name": "Training exposure",
+      "status": "Documented",
+      "result": "404 / 500 from Mathlib",
+      "explanation": "All 500 sampled goals are public. We do not know which statements or solutions appeared in training. A public source alone cannot establish memorization.",
+      "source": "#limitations",
+      "label": "Read limitations"
+    },
+    {
+      "name": "Token budget",
+      "status": "Pending",
+      "result": "16K vs 32K",
+      "explanation": "7,018 attempts ended at the completion cap. The proposed paired study uses the same revised prompts at both budgets. No new answers have been generated. We cannot infer how many extra proofs would pass.",
+      "source": "evidence/protocol.json",
+      "label": "Study protocol"
+    },
+    {
+      "name": "Independent review",
+      "status": "Pending",
+      "result": "50 goals selected",
+      "explanation": "The first blinded sample covers 250 revised prompts. Two independent reviewers will assess validity and scoring. No human judgments are recorded.",
+      "source": "evidence/review_sample.json",
+      "label": "Sample summary"
+    },
+    {
+      "name": "Human performance",
+      "status": "Unknown",
+      "result": "No baseline",
+      "explanation": "We have no measured success rate for qualified humans solving representative problems with comparable constraints. Reviewing existing answers does not measure this.",
+      "source": "https://epoch.ai/data/benchmark-reviews-documentation/methodology",
+      "label": "Epoch review methodology"
+    }
+  ],
+  "validation": {
+    "scope": "space",
+    "status": "Current",
+    "inputs": 165,
+    "baseline": "961ae68e0ed2980f921701b96c7f652d40c862bcbf19cc88c46a038f26796aa3",
+    "changes": [],
+    "rules": [
+      {
+        "group": "analysis",
+        "status": "Current",
+        "inputs": 52,
+        "checks": [
+          "Dataset integrity",
+          "Grading reproducibility",
+          "Grader controls",
+          "Ranking stability",
+          "Statistical uncertainty",
+          "Training exposure",
+          "Token budget",
+          "Independent review"
+        ],
+        "action": "Reproduce the complete offline review with the updated analysis code."
+      },
+      {
+        "group": "budget",
+        "status": "Current",
+        "inputs": 3,
+        "checks": [
+          "Token budget",
+          "Independent review"
+        ],
+        "action": "Review routes and costs, regenerate the plan and check sample bindings. Keep budgets separate."
+      },
+      {
+        "group": "controls",
+        "status": "Current",
+        "inputs": 2,
+        "checks": [
+          "Grader controls",
+          "Grading reproducibility"
+        ],
+        "action": "Verify the control suite and its matching replay receipts."
+      },
+      {
+        "group": "dataset",
+        "status": "Current",
+        "inputs": 78,
+        "checks": [
+          "Dataset integrity",
+          "Grading reproducibility",
+          "Grader controls",
+          "Ranking stability",
+          "Statistical uncertainty",
+          "Training exposure",
+          "Token budget",
+          "Independent review"
+        ],
+        "action": "Check provenance, splits, duplicates and prompt coverage. Rebuild the sample and reverify changed goals."
+      },
+      {
+        "group": "disclosure",
+        "status": "Current",
+        "inputs": 1,
+        "checks": [
+          "Training exposure",
+          "Token budget"
+        ],
+        "action": "Regenerate and review exposure and token counts."
+      },
+      {
+        "group": "families",
+        "status": "Current",
+        "inputs": 6,
+        "checks": [
+          "Ranking stability"
+        ],
+        "action": "Recompute statement similarity and both rank sensitivity checks."
+      },
+      {
+        "group": "grader",
+        "status": "Current",
+        "inputs": 5,
+        "checks": [
+          "Grader controls",
+          "Grading reproducibility",
+          "Ranking stability",
+          "Statistical uncertainty",
+          "Token budget",
+          "Independent review"
+        ],
+        "action": "Reverify controls and replay affected answers before recomputing scores."
+      },
+      {
+        "group": "prompts",
+        "status": "Current",
+        "inputs": 2,
+        "checks": [
+          "Dataset integrity",
+          "Token budget",
+          "Independent review"
+        ],
+        "action": "Regenerate prompts, the schedule and blinded samples. Keep changed prompts on a separate version."
+      },
+      {
+        "group": "replay",
+        "status": "Current",
+        "inputs": 3,
+        "checks": [
+          "Grading reproducibility"
+        ],
+        "action": "Reconcile both replay receipts against the archived verdicts."
+      },
+      {
+        "group": "results",
+        "status": "Current",
+        "inputs": 8,
+        "checks": [
+          "Grading reproducibility",
+          "Ranking stability",
+          "Statistical uncertainty",
+          "Token budget",
+          "Independent review"
+        ],
+        "action": "Reconcile answer hashes, coverage and verdicts. Recompute scores, intervals and rank sensitivity."
+      },
+      {
+        "group": "review",
+        "status": "Current",
+        "inputs": 3,
+        "checks": [
+          "Independent review"
+        ],
+        "action": "Recheck the blind sample, prompt identities and independent review status."
+      },
+      {
+        "group": "statistics",
+        "status": "Current",
+        "inputs": 2,
+        "checks": [
+          "Statistical uncertainty"
+        ],
+        "action": "Reproduce the paired differences and both interval estimates."
+      }
+    ]
+  },
+  "history": {
+    "original": {
+      "attempts": 12500,
+      "accepted": 1630,
+      "lean_rejections": 3706,
+      "length": 7018,
+      "format": 146
+    },
+    "corrected": {
+      "attempts": 12500,
+      "accepted": 1673,
+      "lean_rejections": 3795,
+      "length": 7018,
+      "format": 14
+    },
+    "study_results": null,
+    "regraded": 132,
+    "gained": 43,
+    "changed_rankings": 3,
+    "changed_scores": 13,
+    "comparisons": [
+      {
+        "track": "full",
+        "level": "L0",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "55.7533",
+        "new_pct": "55.7533",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L0",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "33.9123",
+        "new_pct": "33.9123",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L0",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "4",
+        "new_rank": "3",
+        "old_pct": "19.3458",
+        "new_pct": "20.2864",
+        "change_pp": "0.9406"
+      },
+      {
+        "track": "full",
+        "level": "L0",
+        "model": "Inkling 2 Mini",
+        "old_rank": "3",
+        "new_rank": "4",
+        "old_pct": "19.6716",
+        "new_pct": "19.6716",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L0",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "16.5566",
+        "new_pct": "16.5566",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L1",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "48.895",
+        "new_pct": "48.895",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L1",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "4",
+        "new_rank": "2",
+        "old_pct": "17.6629",
+        "new_pct": "20.482",
+        "change_pp": "2.8191"
+      },
+      {
+        "track": "full",
+        "level": "L1",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "3",
+        "old_pct": "19.5394",
+        "new_pct": "19.5394",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L1",
+        "model": "Inkling 2 Mini",
+        "old_rank": "3",
+        "new_rank": "4",
+        "old_pct": "17.7593",
+        "new_pct": "17.7593",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L1",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "13.9646",
+        "new_pct": "13.9646",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L2",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "27.6551",
+        "new_pct": "27.6551",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L2",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "8.2229",
+        "new_pct": "8.2229",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L2",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "6.4032",
+        "new_pct": "6.4032",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L2",
+        "model": "Inkling 2 Mini",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "2.5811",
+        "new_pct": "2.5811",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L2",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "1.9204",
+        "new_pct": "1.9204",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L3",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "10.0747",
+        "new_pct": "10.0747",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L3",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "1.9204",
+        "new_pct": "2.8191",
+        "change_pp": "0.8987"
+      },
+      {
+        "track": "full",
+        "level": "L3",
+        "model": "GPT-OSS 120B",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "1.8393",
+        "new_pct": "1.8393",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L3",
+        "model": "Inkling 2 Mini",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "0.9798",
+        "new_pct": "0.9798",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L3",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "0.0",
+        "new_pct": "0.0",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L4",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "10.0649",
+        "new_pct": "10.0649",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L4",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "3.7009",
+        "new_pct": "3.7009",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L4",
+        "model": "GPT-OSS 120B",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "2.7799",
+        "new_pct": "2.7799",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L4",
+        "model": "Inkling 2 Mini",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "1.8617",
+        "new_pct": "1.8617",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "full",
+        "level": "L4",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "0.0",
+        "new_pct": "0.0",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L0",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "51.4054",
+        "new_pct": "51.4054",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L0",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "29.18",
+        "new_pct": "29.18",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L0",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "4",
+        "new_rank": "3",
+        "old_pct": "10.1352",
+        "new_pct": "14.8096",
+        "change_pp": "4.6744"
+      },
+      {
+        "track": "step",
+        "level": "L0",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "3",
+        "new_rank": "4",
+        "old_pct": "12.5965",
+        "new_pct": "12.5965",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L0",
+        "model": "Inkling 2 Mini",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "8.9601",
+        "new_pct": "8.9601",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L1",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "48.0791",
+        "new_pct": "48.0791",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L1",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "23.1196",
+        "new_pct": "23.1196",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L1",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "8.3737",
+        "new_pct": "10.998",
+        "change_pp": "2.6243"
+      },
+      {
+        "track": "step",
+        "level": "L1",
+        "model": "Inkling 2 Mini",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "7.3303",
+        "new_pct": "7.3303",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L1",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "6.0536",
+        "new_pct": "6.0536",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L2",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "36.6924",
+        "new_pct": "36.6924",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L2",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "10.8783",
+        "new_pct": "10.8783",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L2",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "6.9843",
+        "new_pct": "7.421",
+        "change_pp": "0.4367"
+      },
+      {
+        "track": "step",
+        "level": "L2",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "2.9297",
+        "new_pct": "2.9297",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L2",
+        "model": "Inkling 2 Mini",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "2.6058",
+        "new_pct": "2.6058",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L3",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "17.7634",
+        "new_pct": "17.7634",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L3",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "9.9123",
+        "new_pct": "9.9123",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L3",
+        "model": "Inkling 2 Mini",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "5.6394",
+        "new_pct": "5.6394",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L3",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "3.0398",
+        "new_pct": "5.626",
+        "change_pp": "2.5862"
+      },
+      {
+        "track": "step",
+        "level": "L3",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "1.3425",
+        "new_pct": "1.3425",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L4",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "16.8996",
+        "new_pct": "16.8996",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L4",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "10.3769",
+        "new_pct": "10.3769",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L4",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "2.647",
+        "new_pct": "3.9116",
+        "change_pp": "1.2646"
+      },
+      {
+        "track": "step",
+        "level": "L4",
+        "model": "Inkling 2 Mini",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "2.1278",
+        "new_pct": "2.1278",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "step",
+        "level": "L4",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "1.7426",
+        "new_pct": "1.7426",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L0",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "44.829",
+        "new_pct": "44.829",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L0",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "28.7089",
+        "new_pct": "28.7089",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L0",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "13.3741",
+        "new_pct": "14.0271",
+        "change_pp": "0.653"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L0",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "7.9816",
+        "new_pct": "7.9816",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L0",
+        "model": "Inkling 2 Mini",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "4.1827",
+        "new_pct": "4.1827",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L1",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "46.5486",
+        "new_pct": "46.5486",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L1",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "18.1617",
+        "new_pct": "18.1617",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L1",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "7.4664",
+        "new_pct": "11.1296",
+        "change_pp": "3.6632"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L1",
+        "model": "Inkling 2 Mini",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "3.5305",
+        "new_pct": "3.5305",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L1",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "2.5023",
+        "new_pct": "2.5023",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L2",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "37.1321",
+        "new_pct": "37.1321",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L2",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "14.6509",
+        "new_pct": "14.6509",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L2",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "9.2962",
+        "new_pct": "10.6022",
+        "change_pp": "1.306"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L2",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "1.8804",
+        "new_pct": "1.8804",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L2",
+        "model": "Inkling 2 Mini",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "1.2121",
+        "new_pct": "1.2121",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L3",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "12.4525",
+        "new_pct": "12.4525",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L3",
+        "model": "GPT-OSS 120B",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "6.2161",
+        "new_pct": "6.2161",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L3",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "3.618",
+        "new_pct": "4.1982",
+        "change_pp": "0.5802"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L3",
+        "model": "Inkling 2 Mini",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "2.2876",
+        "new_pct": "2.2876",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L3",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "0.5507",
+        "new_pct": "0.5507",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L4",
+        "model": "DeepSeek V4.1 Flash 1214",
+        "old_rank": "1",
+        "new_rank": "1",
+        "old_pct": "13.1341",
+        "new_pct": "13.1341",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L4",
+        "model": "GLM 5.3 Flash",
+        "old_rank": "2",
+        "new_rank": "2",
+        "old_pct": "6.7584",
+        "new_pct": "7.2619",
+        "change_pp": "0.5035"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L4",
+        "model": "GPT-OSS 120B",
+        "old_rank": "3",
+        "new_rank": "3",
+        "old_pct": "6.1232",
+        "new_pct": "6.1232",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L4",
+        "model": "Inkling 2 Mini",
+        "old_rank": "4",
+        "new_rank": "4",
+        "old_pct": "3.594",
+        "new_pct": "3.594",
+        "change_pp": "0.0"
+      },
+      {
+        "track": "reconstruction",
+        "level": "L4",
+        "model": "Nemotron 3 Nano 30B",
+        "old_rank": "5",
+        "new_rank": "5",
+        "old_pct": "0.5803",
+        "new_pct": "0.5803",
+        "change_pp": "0.0"
+      }
+    ]
+  }
+}

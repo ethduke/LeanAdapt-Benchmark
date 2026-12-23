@@ -1,0 +1,67 @@
+{
+  "archive_goals": 9460,
+  "possible_pairs": 44741070,
+  "baseline_goals": 500,
+  "short_goals": 176,
+  "pair_counts": {
+    "normalized": {
+      "outside": 6,
+      "one_baseline": 0,
+      "both_baseline": 0
+    },
+    "strict": {
+      "outside": 199,
+      "one_baseline": 0,
+      "both_baseline": 0
+    },
+    "broader": {
+      "outside": 1727,
+      "one_baseline": 171,
+      "both_baseline": 6
+    }
+  },
+  "screened_strict_pairs": 4,
+  "archive_linked_goals": 2435,
+  "archive_multi_goal_components": 826,
+  "largest_component": 86,
+  "baseline_touched": 108,
+  "baseline_direct": 12,
+  "baseline_linked_including_paths": 22,
+  "baseline_same_source_pairs": 3,
+  "original_families": 430,
+  "combined_families": 423,
+  "dataset": "c696324486aec9449d3d821ad09b474eabbcc45374c08db3474c9164a4205561",
+  "leaderboard_version": "1.0.1",
+  "audit_sha256": "28de2ca0ac557530749aed4ce52566831ea32ec84f24b967ad1b50fc3d206f0f",
+  "short_statements": "normalized equality only",
+  "min_tokens": 16,
+  "bootstrap_draws": 10000,
+  "bootstrap_seed": 12017,
+  "intervals_changing_zero_inclusion": 0,
+  "direct": {
+    "retained_by_track": {
+      "full": 108,
+      "step": 222,
+      "reconstruction": 158
+    },
+    "ranks_changed": 0,
+    "max_absolute_score_delta_pp": 1.4878,
+    "max_absolute_gap_delta_pp": 1.5118
+  },
+  "paths": {
+    "retained_by_track": {
+      "full": 108,
+      "step": 220,
+      "reconstruction": 150
+    },
+    "ranks_changed": 0,
+    "max_absolute_score_delta_pp": 1.5343,
+    "max_absolute_gap_delta_pp": 2.6393
+  },
+  "files": {
+    "pairs.csv": "eae38703070165b691a1b4a8928ebabcb7745c3694e7fbd68345eecd40338103",
+    "baseline.csv": "ced0e2efc8f51a2a3004ce2edb9370eeb78ab5f11d1f9c15bd918daca688e8b1",
+    "scores.csv": "b955432bdeb4a8142b8ad47fb9e47b544b1786afc023cdd3c64fddf349e6dcac",
+    "gaps.csv": "6111f821e93d3809f9dd9b2bd9126861dcc50e840e440b330a5b6a3a08f85caa"
+  }
+}

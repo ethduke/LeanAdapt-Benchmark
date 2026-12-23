@@ -1,0 +1,37 @@
+{
+  "plan": "34eddc6c0200cf2e042e1eea6aeb7c62674383ba3a5bf3932ee649659426a88d",
+  "waves": {
+    "1": {
+      "goals": 50,
+      "prompts": 250,
+      "prompts_with_cases": 215,
+      "cases": 311,
+      "verdicts": {
+        "accepted": 67,
+        "allowlist": 5,
+        "blocked": 6,
+        "compile": 182,
+        "format": 1,
+        "parse": 21,
+        "tactic": 29
+      },
+      "cases_sha256": "ac17eb37103eabc56e7ac41038448dc7d490c2c88bf6f2b0570cbac668a07ea6"
+    },
+    "2": {
+      "goals": 50,
+      "prompts": 250,
+      "prompts_with_cases": 215,
+      "cases": 341,
+      "verdicts": {
+        "accepted": 101,
+        "allowlist": 11,
+        "blocked": 6,
+        "compile": 169,
+        "format": 2,
+        "parse": 23,
+        "tactic": 29
+      },
+      "cases_sha256": "28129df4f9df1b9ae08209ce14ba14d2900d26b9ed442472d6e0f2a95eb63b69"
+    }
+  }
+}
